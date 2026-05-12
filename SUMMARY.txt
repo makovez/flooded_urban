@@ -1,0 +1,4 @@
+Flooded urban records: 103
+Visual files copied: 103
+NDWI masks created: 103
+Errors: 0

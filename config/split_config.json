@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "test_ratio": 0.2,
+  "event_level_split": true,
+  "include_sar": false
+}
