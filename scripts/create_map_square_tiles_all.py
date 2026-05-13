@@ -62,6 +62,14 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def resolve_with_fallback(primary: Path, fallback: Path) -> Path:
+    if primary.exists():
+        return primary
+    if fallback.exists():
+        return fallback
+    return primary
+
+
 def collect_visual_files(events_dir: Path, visual_suffix: str) -> list[Path]:
     return sorted(p for p in events_dir.rglob(f"*{visual_suffix}") if p.is_file())
 
@@ -105,8 +113,8 @@ def build_cmd(
 def main() -> int:
     args = parse_args()
 
-    events_dir = args.events_dir.resolve()
-    output_root = args.output_root.resolve()
+    events_dir = resolve_with_fallback(args.events_dir, Path("events")).resolve()
+    output_root = resolve_with_fallback(args.output_root, Path("tiles_1024_aligned_all")).resolve()
     tile_script = args.tile_script.resolve()
 
     if not events_dir.exists():

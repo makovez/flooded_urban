@@ -28,3 +28,11 @@ metadata/manifest_normalized.csv
 metadata/manifest_original_backup.csv
 metadata/rename_report.csv
 metadata/restructure_summary.json
+
+# Training/evaluation artifacts
+runs/
+*.log
+*.out
+
+# Local vendored dependencies (keep reproducibility via docs, not by committing clone)
+third_party/VMamba/

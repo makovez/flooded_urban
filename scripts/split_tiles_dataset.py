@@ -54,6 +54,14 @@ def validate_ratios(train_ratio: float, val_ratio: float, test_ratio: float) -> 
         raise ValueError(f"Ratios must sum to 1.0, got {total}")
 
 
+def resolve_with_fallback(primary: Path, fallback: Path) -> Path:
+    if primary.exists():
+        return primary
+    if fallback.exists():
+        return fallback
+    return primary
+
+
 def find_scenes(input_root: Path) -> list[Path]:
     scenes = []
     for p in sorted(input_root.iterdir()):
@@ -198,7 +206,7 @@ def main() -> int:
     args = parse_args()
     validate_ratios(args.train_ratio, args.val_ratio, args.test_ratio)
 
-    input_root = args.input_root.resolve()
+    input_root = resolve_with_fallback(args.input_root, Path("tiles_1024_aligned_all")).resolve()
     output_root = args.output_root.resolve()
 
     if not input_root.exists():
